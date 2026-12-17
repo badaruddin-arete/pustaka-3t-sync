@@ -2,15 +2,15 @@ import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import {
   KATA_KUERI_MAKS,
-  PALET,
+  JENJANG,
   PANJANG_KATA_MAKS,
   formatUkuran,
+  jenjangFase,
   kataKueri,
   labelFase,
   normal,
   potongUtf8,
   tanggalIndonesia,
-  warnaMapel,
 } from "../src/lib/teks";
 
 const bita = (s: string) => new TextEncoder().encode(s).length;
@@ -100,15 +100,23 @@ describe("formatUkuran", () => {
   });
 });
 
-describe("warnaMapel", () => {
-  it("tetap untuk nama yang sama, abai kapital dan spasi tepi", () => {
-    expect(warnaMapel(" IPA ")).toBe(warnaMapel("ipa"));
+describe("jenjangFase", () => {
+  it("memetakan fase ke jenjang sekolah", () => {
+    expect(jenjangFase("A")).toBe(JENJANG.SD);
+    expect(jenjangFase(" c ")).toBe(JENJANG.SD);
+    expect(jenjangFase("D")).toBe(JENJANG.SMP);
+    expect(jenjangFase("E")).toBe(JENJANG.SMA);
+    expect(jenjangFase("F")).toBe(JENJANG.SMA);
+    expect(jenjangFase("Z")).toBe(JENJANG.LAIN);
   });
 
-  it("properti: selalu salah satu warna palet", () => {
+  it("properti: selalu salah satu jenjang dengan warna heksadesimal", () => {
+    const semua = Object.values(JENJANG);
     fc.assert(
       fc.property(fc.string(), (s) => {
-        expect(PALET).toContain(warnaMapel(s));
+        const j = jenjangFase(s);
+        expect(semua).toContain(j);
+        expect(j.warna).toMatch(/^#[0-9A-F]{6}$/);
       }),
     );
   });

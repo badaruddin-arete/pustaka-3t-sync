@@ -183,7 +183,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-      - name: Pengujian alat/unggah.mjs dan alat/rilis.mjs
+      - name: Pengujian skrip di folder alat
         run: node --test alat/alat.test.mjs
       - name: Uji kering
         shell: bash
@@ -191,3 +191,4 @@ jobs:
           set -e
           node alat/unggah.mjs --uji-kering
           node alat/rilis.mjs --uji-kering
+          node alat/perbarui.mjs --uji-kering

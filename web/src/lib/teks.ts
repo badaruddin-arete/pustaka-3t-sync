@@ -59,28 +59,35 @@ export function formatUkuran(n: number): string {
   return `${f.toFixed(1).replace(".", ",")} ${SATUAN[i]}`;
 }
 
-/** Palet warna mapel: cerah, kontras teks gelap memenuhi WCAG AA. */
-export const PALET = [
-  { latar: "#D0EBFF", garis: "#4DABF7", teks: "#0B3A66" },
-  { latar: "#D3F9D8", garis: "#40C057", teks: "#1B4D2A" },
-  { latar: "#FFF3BF", garis: "#FAB005", teks: "#5C3D00" },
-  { latar: "#FFE3E3", garis: "#FA5252", teks: "#6B1414" },
-  { latar: "#E5DBFF", garis: "#7950F2", teks: "#33186B" },
-  { latar: "#C5F6FA", garis: "#15AABF", teks: "#0B4650" },
-  { latar: "#FFE8CC", garis: "#FD7E14", teks: "#6B3100" },
-  { latar: "#F3D9FA", garis: "#BE4BDB", teks: "#5A1A6B" },
-] as const;
+/**
+ * Jenjang sekolah menurut fase Kurikulum Merdeka. Warnanya mengikuti seragam
+ * nasional (SD merah, SMP biru, SMA/SMK abu-abu) sehingga mudah dikenali guru
+ * dan siswa. Kontras setiap warna terhadap putih memenuhi WCAG AA.
+ */
+export const JENJANG = {
+  SD: { nama: "SD", warna: "#B42318" },
+  SMP: { nama: "SMP", warna: "#1D4E89" },
+  SMA: { nama: "SMA/SMK", warna: "#4F5B66" },
+  LAIN: { nama: "Lainnya", warna: "#6B7280" },
+} as const;
 
-export type Warna = (typeof PALET)[number];
+export type Jenjang = (typeof JENJANG)[keyof typeof JENJANG];
 
-/** Memilih warna tetap untuk sebuah mapel dari hash FNV-1a namanya. */
-export function warnaMapel(mapel: string): Warna {
-  let h = 0x811c9dc5;
-  for (const b of pengode.encode(normal(mapel.trim()))) {
-    h ^= b;
-    h = Math.imul(h, 0x01000193) >>> 0;
+/** Memetakan fase A–F ke jenjang; fase tak dikenal menjadi "Lainnya". */
+export function jenjangFase(fase: string): Jenjang {
+  switch (fase.trim().toUpperCase()) {
+    case "A":
+    case "B":
+    case "C":
+      return JENJANG.SD;
+    case "D":
+      return JENJANG.SMP;
+    case "E":
+    case "F":
+      return JENJANG.SMA;
+    default:
+      return JENJANG.LAIN;
   }
-  return PALET[h % PALET.length] as Warna;
 }
 
 const BULAN = [

@@ -1,4 +1,4 @@
-// Fungsi bersama untuk alat/unggah.mjs dan alat/rilis.mjs.
+// Fungsi bersama untuk skrip di folder alat.
 // Skrip ini dijalankan pemilik repositori di komputernya sendiri.
 import { execFileSync } from "node:child_process";
 import { resolve } from "node:path";

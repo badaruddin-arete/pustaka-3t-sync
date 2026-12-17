@@ -11,7 +11,7 @@ Dua aset visual repositori ini dibuat dari SVG dengan skrip, sehingga teks dan w
 
 - **Latar:** gradasi biru malam `#081322` → `#0F2A44` dengan kisi halus, sama dengan Repo #1 agar seri terlihat seragam.
 - **Aksen:** `#4DABF7` (biru), dipakai juga sebagai warna mata pelajaran pertama di antarmuka web.
-- **Warna mata pelajaran:** `#4DABF7`, `#40C057`, `#FAB005`, `#FA5252`, `#7950F2`, sama dengan kartu modul di antarmuka.
+- **Warna mata pelajaran:** `#4DABF7`, `#40C057`, `#FAB005`, `#FA5252`, `#7950F2`. Antarmuka web memakai warna jenjang sekolah (SD merah `#B42318`, SMP biru `#1D4E89`, SMA/SMK abu-abu `#4F5B66`) pada garis kiri setiap modul.
 - **Huruf:** Inter dan Inter Display untuk judul dan isi, DejaVu Sans Mono untuk nama paket.
 - **Ornamen:** jaringan simpul dengan paket kecil berwarna emas sebagai lambang sinkronisasi antarsekolah; tumpukan modul berwarna dan ikon flashdisk berlabel `.p3t` pada banner.
 

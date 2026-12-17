@@ -1,16 +1,19 @@
-:root{--aksen:#4DABF7;--aksen-tua:#1971C2;--latar:#F8FBFF;--teks:#1B2A3A}
+:root{--tinta:#18212b;--lembut:#55606c;--batas:#d9dee4;--biru:#1d4e89;--latar:#ffffff;--panel:#f5f6f8}
 *{box-sizing:border-box}
-body{margin:0;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--teks);background:var(--latar)}
-header{background:linear-gradient(135deg,var(--aksen),var(--aksen-tua));color:#fff;padding:1.5rem}
-header h1{margin:0;font-size:1.6rem}
-header p{margin:.3rem 0 0;opacity:.9}
-main{max-width:46rem;margin:0 auto;padding:1.25rem}
-.kotak{background:#fff;border-left:6px solid var(--aksen);border-radius:10px;padding:1rem 1.25rem;margin:1rem 0;box-shadow:0 2px 8px rgba(25,113,194,.08)}
-.tugas{border-left-color:#FAB005}
-.ingat{border-left-color:#40C057}
-figure{margin:1rem 0;text-align:center}
+body{margin:0;font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;color:var(--tinta);background:var(--latar)}
+header{max-width:46rem;margin:0 auto;padding:1.75rem 1.25rem 1rem;border-bottom:2px solid var(--tinta)}
+header h1{margin:0;font-size:1.625rem;line-height:1.25;letter-spacing:-.01em}
+header p{margin:.375rem 0 0;color:var(--lembut);font-size:.9375rem}
+main{max-width:46rem;margin:0 auto;padding:1.25rem 1.25rem 2.5rem}
+h2{font-size:1.25rem;line-height:1.3;margin:1.75rem 0 .5rem}
+.kotak{background:var(--panel);border-left:4px solid var(--biru);border-radius:4px;padding:.875rem 1.125rem;margin:1.25rem 0}
+.tugas{border-left-color:#b42318}
+.ingat{border-left-color:#4f5b66}
+figure{margin:1.25rem 0;text-align:center}
 figure img{max-width:100%;height:auto}
-figcaption{font-size:.9rem;color:#52667a}
-button{font:inherit;background:var(--aksen-tua);color:#fff;border:0;border-radius:8px;padding:.5rem 1rem;cursor:pointer}
+figcaption{font-size:.875rem;color:var(--lembut)}
+button{font:inherit;font-weight:600;background:var(--biru);color:#fff;border:0;border-radius:6px;padding:.5rem 1rem;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--biru);outline-offset:2px}
 table{border-collapse:collapse;width:100%}
-td,th{border:1px solid #d0e3f5;padding:.4rem .6rem;text-align:left}
+td,th{border:1px solid var(--batas);padding:.4rem .625rem;text-align:left}
+th{background:var(--panel)}

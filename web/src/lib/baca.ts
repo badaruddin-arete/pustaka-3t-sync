@@ -1,18 +1,18 @@
 import type { DetailModul } from "./jenis";
 import { el, kosongkan, lencana, pesan, tandaiDemo } from "./dom";
 import { pilihSumber } from "./pilih";
-import { formatUkuran, labelFase, tanggalIndonesia, warnaMapel } from "./teks";
+import { formatUkuran, jenjangFase, labelFase, tanggalIndonesia } from "./teks";
 
 const sumber = pilihSumber();
 
 function tampil(wadah: HTMLElement, semua: DetailModul[], d: DetailModul): void {
   kosongkan(wadah);
-  const w = warnaMapel(d.info.mapel);
+  const j = jenjangFase(d.info.fase);
   document.title = `${d.info.judul} · Pustaka 3T`;
   const kepala = el(
     "section",
-    { class: "kepala-modul", style: `--latar:${w.latar};--garis:${w.garis};--teks-mapel:${w.teks}` },
-    el("span", { class: "mapel" }, d.info.mapel),
+    { class: "kepala-modul", style: `--garis:${j.warna}` },
+    el("p", { class: "mapel" }, `${d.info.mapel}, ${j.nama}`),
     el("h1", {}, d.info.judul),
     el("p", {}, d.info.ringkasan),
     el(

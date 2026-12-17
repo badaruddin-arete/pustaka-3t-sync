@@ -1,7 +1,7 @@
-// Pengujian skrip unggah dan rilis. Jalankan: node --test alat/
+// Pengujian skrip unggah, rilis, dan perbarui. Jalankan: node --test alat/
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { chmodSync, cpSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, cpSync, existsSync, mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { delimiter, join } from "node:path";
 import { test } from "node:test";
@@ -18,6 +18,7 @@ import {
 } from "./rilis.mjs";
 import { dijalankanLangsung, jalankanLangkah, tampilkan, uraiArgumen } from "./umum.mjs";
 import { TOPIK, langkahAwal, periksaPrasyarat, rencana } from "./unggah.mjs";
+import { PESAN_COMMIT, asetYatim, langkahPerbarui, periksaSiapPerbarui } from "./perbarui.mjs";
 
 const akar = fileURLToPath(new URL("..", import.meta.url));
 const baca = (n) => readFileSync(join(akar, n), "utf8");
@@ -114,6 +115,10 @@ test("versi dan DOI ditulis dengan benar ke metadata nyata repositori", () => {
   assert.doesNotMatch(readme, /ditambahkan setelah rilis/);
   const ulang = pasangDoiReadme(readme, "10.5281/zenodo.9");
   assert.equal(ulang.match(/\[!\[DOI\]/g).length, 1, "lencana tidak ganda");
+  assert.match(ulang, /Arsip Zenodo: \[doi:10\.5281\/zenodo\.9\]/, "kalimat sitasi ikut diganti");
+  assert.match(ulang, /DOI Zenodo: \[10\.5281\/zenodo\.9\]/);
+  assert.doesNotMatch(ulang, /zenodo\.123/, "DOI lama tidak tersisa");
+  assert.equal(pasangDoiReadme(ulang, "10.5281/zenodo.9"), ulang, "idempoten");
   assert.throws(() => pasangDoiReadme("# x\n", doi), /Notion/);
 });
 
@@ -192,6 +197,113 @@ esac
     const salah = spawnSync(process.execPath, [join(repo, "alat", "unggah.mjs")], { cwd: kerja, env, encoding: "utf8" });
     assert.equal(salah.status, 1);
     assert.match(salah.stderr, /gh auth switch/);
+  } finally {
+    rmSync(kerja, { recursive: true, force: true });
+  }
+});
+
+test("asetYatim hanya memilih aset yang tidak dirujuk berkas lain", () => {
+  const berkas = new Map([
+    ["index.html", '<link href="/aset/Dasar.BARU.css"><script src="/aset/pilih.BARU.js">'],
+    ["aset/Dasar.BARU.css", "@font-face{src:url(/aset/huruf.BARU.woff2)}"],
+    ["aset/huruf.BARU.woff2", "biner"],
+    ["aset/pilih.BARU.js", "import './bagian.BARU.js'"],
+    ["aset/bagian.BARU.js", "x"],
+    ["aset/Dasar.LAMA.css", "body{}"],
+    ["aset/pilih.LAMA.js", "import './Dasar.LAMA.css'"],
+    ["favicon.svg", "<svg/>"],
+  ]);
+  // Dasar.LAMA.css hanya dirujuk pilih.LAMA.js yang juga yatim, jadi keduanya terpilih.
+  assert.deepEqual(asetYatim(berkas), ["aset/Dasar.LAMA.css", "aset/pilih.LAMA.js"]);
+  assert.deepEqual(asetYatim(new Map([["index.html", "kosong"]])), []);
+});
+
+test("antarmuka tertanam di repositori tidak memuat aset yatim", () => {
+  const ui = join(akar, "internal", "server", "ui");
+  const peta = new Map();
+  const telusuri = (dir, awalan) => {
+    for (const e of readdirSync(dir, { withFileTypes: true })) {
+      const rel = awalan ? `${awalan}/${e.name}` : e.name;
+      if (e.isDirectory()) telusuri(join(dir, e.name), rel);
+      else peta.set(rel, readFileSync(join(dir, e.name), "latin1"));
+    }
+  };
+  telusuri(ui, "");
+  assert.ok(peta.has("index.html"));
+  assert.deepEqual(asetYatim(peta), []);
+});
+
+test("langkah perbarui hanya menambah, mencatat, dan mendorong ke main", () => {
+  assert.deepEqual(langkahPerbarui().map((l) => l.perintah), [
+    ["git", "add", "--all"],
+    ["git", "commit", "-m", PESAN_COMMIT],
+    ["git", "push", "origin", "main"],
+  ]);
+  assert.ok(langkahPerbarui().every((l) => !l.bolehGagal));
+});
+
+test("periksaSiapPerbarui menahan keadaan yang belum siap", () => {
+  const baik = { akar, gitAda: true, login: "badaruddin-arete", cabang: "main", adaPerubahan: true };
+  const adaGit = existsSync(join(akar, ".git"));
+  const dasar = periksaSiapPerbarui(baik);
+  if (adaGit) assert.deepEqual(dasar, []);
+  else assert.match(dasar.join(), /node alat\/unggah\.mjs/);
+  const lain = periksaSiapPerbarui({ ...baik, akar: tmpdir(), gitAda: false, login: "orang-lain", cabang: "fitur" });
+  assert.match(lain.join("\n"), /folder pustaka-3t-sync/);
+  assert.match(lain.join("\n"), /git-scm\.com/);
+  assert.match(lain.join("\n"), /gh auth switch/);
+  assert.match(periksaSiapPerbarui({ ...baik, login: null }).join(), /gh auth login/);
+});
+
+test("perbarui.mjs membuang aset lama lalu mendorong satu commit", { skip: process.platform === "win32" }, () => {
+  const kerja = mkdtempSync(join(tmpdir(), "perbarui-"));
+  try {
+    const repo = join(kerja, "pustaka-3t-sync");
+    const ui = join(repo, "internal", "server", "ui");
+    mkdirSync(join(repo, "alat"), { recursive: true });
+    mkdirSync(join(ui, "aset"), { recursive: true });
+    for (const n of ["umum.mjs", "perbarui.mjs"]) cpSync(join(akar, "alat", n), join(repo, "alat", n));
+    writeFileSync(join(repo, "go.mod"), "module github.com/badaruddin-arete/pustaka-3t-sync\n");
+    writeFileSync(join(ui, "index.html"), '<link href="/aset/gaya.LAMA.css">');
+    writeFileSync(join(ui, "aset", "gaya.LAMA.css"), "body{}");
+
+    const asal = join(kerja, "asal.git");
+    const git = (...a) => execFileSync("git", a, { cwd: repo, encoding: "utf8", env }).trim();
+    const env = {
+      ...process.env,
+      GIT_CONFIG_GLOBAL: join(kerja, "gitconfig"), GIT_CONFIG_NOSYSTEM: "1",
+    };
+    writeFileSync(env.GIT_CONFIG_GLOBAL, "[user]\n\tname = Uji\n\temail = uji@contoh.id\n");
+    execFileSync("git", ["init", "--bare", "-b", "main", asal], { stdio: "ignore" });
+    git("init", "-b", "main");
+    git("add", "--all");
+    git("commit", "-m", "awal");
+    git("remote", "add", "origin", asal);
+    git("push", "origin", "main");
+
+    // Meniru ekstrak zip pembaruan: index.html baru merujuk aset baru, aset lama tertinggal.
+    writeFileSync(join(ui, "index.html"), '<link href="/aset/gaya.BARU.css">');
+    writeFileSync(join(ui, "aset", "gaya.BARU.css"), "body{color:red}");
+
+    const bin = join(kerja, "bin");
+    mkdirSync(bin);
+    writeFileSync(join(bin, "gh"), "#!/bin/sh\necho badaruddin-arete\n");
+    chmodSync(join(bin, "gh"), 0o755);
+    env.PATH = `${bin}${delimiter}${process.env.PATH}`;
+
+    const r = spawnSync(process.execPath, [join(repo, "alat", "perbarui.mjs")], { cwd: kerja, env, encoding: "utf8" });
+    assert.equal(r.status, 0, r.stderr + r.stdout);
+    assert.match(r.stdout, /Menghapus 1 berkas antarmuka lama/);
+    const isi = execFileSync("git", ["--git-dir", asal, "ls-tree", "-r", "--name-only", "main"], { encoding: "utf8" });
+    assert.match(isi, /gaya\.BARU\.css/);
+    assert.doesNotMatch(isi, /gaya\.LAMA\.css/);
+    const pesan = execFileSync("git", ["--git-dir", asal, "log", "-1", "--format=%s", "main"], { encoding: "utf8" }).trim();
+    assert.equal(pesan, PESAN_COMMIT);
+
+    // Menjalankan ulang tanpa perubahan berhenti dengan penjelasan.
+    const ulang = spawnSync(process.execPath, [join(repo, "alat", "perbarui.mjs")], { cwd: kerja, env, encoding: "utf8" });
+    assert.equal(ulang.status, 1);
+    assert.match(ulang.stderr, /Tidak ada perubahan/);
   } finally {
     rmSync(kerja, { recursive: true, force: true });
   }

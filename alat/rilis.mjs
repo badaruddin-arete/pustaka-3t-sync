@@ -42,12 +42,13 @@ export function pasangDoiReadme(teks, doi) {
   if (i < 0) throw new Error("lencana Notion tidak ditemukan di README");
   baris.splice(i + 1, 0, lencana);
   hasil = baris.join("\n");
+  // Kalimat sitasi diisi saat DOI pertama kali dicatat dan diperbarui bila DOI diganti.
   hasil = hasil.replace(
-    / Lencana DOI Zenodo ditambahkan setelah rilis v[\d.]+ diarsipkan\./,
+    / (?:Lencana DOI Zenodo ditambahkan setelah rilis v[\d.]+ diarsipkan|Arsip Zenodo: \[doi:[^\]]+\]\([^)]*\))\./,
     ` Arsip Zenodo: [doi:${doi}](https://doi.org/${doi}).`,
   );
   hasil = hasil.replace(
-    /DOI Zenodo ditambahkan setelah rilis pertama diarsipkan\./,
+    /(?:DOI Zenodo ditambahkan setelah rilis pertama diarsipkan|DOI Zenodo: \[[^\]]+\]\([^)]*\))\./,
     `DOI Zenodo: [${doi}](https://doi.org/${doi}).`,
   );
   return hasil;

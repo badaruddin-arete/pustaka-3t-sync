@@ -12,7 +12,7 @@ function wajib<T extends HTMLElement>(id: string): T {
 }
 
 function angka(label: string, nilai: string): HTMLElement {
-  return el("div", { class: "angka" }, el("strong", {}, nilai), el("span", {}, label));
+  return el("span", { class: "angka" }, el("strong", {}, nilai), ` ${label}`);
 }
 
 function tampilStatus(r: ResponStatus): void {
@@ -23,7 +23,7 @@ function tampilStatus(r: ResponStatus): void {
     angka("modul", String(s.modul)),
     angka("mata pelajaran", String(s.mapel.length)),
     angka("isi modul", formatUkuran(s.ukuran_asli)),
-    angka("tersimpan (zstd)", formatUkuran(s.ukuran_zstd)),
+    angka("setelah dikompresi", formatUkuran(s.ukuran_zstd)),
   );
   if (r.sekolah) wajib<HTMLElement>("nama-sekolah").textContent = r.sekolah;
   if (s.konflik.length > 0) {
@@ -43,10 +43,12 @@ function chip(teks: string, aktif: boolean, klik: () => void): HTMLElement {
 function tampilSaring(r: ResponStatus): void {
   const wadah = wajib<HTMLElement>("saring");
   kosongkan(wadah);
-  const grupMapel = el("div", { class: "grup-chip", role: "group", "aria-label": "Saring menurut mata pelajaran" });
+  const grupMapel = el("div", { class: "grup-chip", role: "group", "aria-labelledby": "label-mapel" });
+  grupMapel.append(el("span", { class: "label-grup", id: "label-mapel" }, "Mata pelajaran"));
   grupMapel.append(chip("Semua mapel", mapelAktif === "", () => pilih("", faseAktif, r)));
   for (const m of r.status.mapel) grupMapel.append(chip(m, mapelAktif === m, () => pilih(m, faseAktif, r)));
-  const grupFase = el("div", { class: "grup-chip", role: "group", "aria-label": "Saring menurut fase" });
+  const grupFase = el("div", { class: "grup-chip", role: "group", "aria-labelledby": "label-fase" });
+  grupFase.append(el("span", { class: "label-grup", id: "label-fase" }, "Fase"));
   grupFase.append(chip("Semua fase", faseAktif === "", () => pilih(mapelAktif, "", r)));
   for (const f of r.status.fase) grupFase.append(chip(`Fase ${f}`, faseAktif === f, () => pilih(mapelAktif, f, r)));
   wadah.append(grupMapel, grupFase);
@@ -67,7 +69,7 @@ function tampilKartu(daftar: InfoModul[], judul: string, kartu: (i: InfoModul) =
     hasil.append(pesan("Tidak ada modul yang cocok. Coba kata lain atau hapus saringan."));
     return;
   }
-  const ul = el("ul", { class: "grid-kartu" });
+  const ul = el("ul", { class: "daftar-modul" });
   for (const i of daftar) ul.append(kartu(i));
   hasil.append(ul);
 }

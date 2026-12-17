@@ -1,26 +1,28 @@
 ---
 import Dasar from "../../layouts/Dasar.astro";
 ---
-<Dasar judul="Sinkronisasi · Pustaka 3T">
-  <h1>Sinkronisasi modul</h1>
-  <p>Modul berpindah antarsekolah lewat flashdisk atau jaringan lokal. Hanya modul yang belum dimiliki yang dikirim.</p>
+<Dasar judul="Sinkronisasi, Pustaka 3T">
+  <div class="pembuka-sinkron">
+    <h1>Sinkronisasi modul</h1>
+    <p class="pengantar">Modul berpindah antarsekolah lewat flashdisk atau jaringan lokal. Hanya modul yang belum dimiliki sekolah tujuan yang dikirim.</p>
+  </div>
   <div class="dua-kolom">
-    <section class="langkah warna-biru">
-      <h2>Lewat flashdisk</h2>
+    <section class="langkah" aria-labelledby="judul-flashdisk">
+      <h2 id="judul-flashdisk">Lewat flashdisk</h2>
       <ol>
         <li>Di sekolah: unduh ringkasan, lalu simpan ke flashdisk.</li>
         <li>Di pusat gugus: <code>pustaka ekspor -o paket.p3t --untuk ringkasan.json</code></li>
-        <li>Kembali ke sekolah: <code>pustaka impor paket.p3t</code></li>
+        <li>Kembali di sekolah: <code>pustaka impor paket.p3t</code></li>
       </ol>
       <p><a id="unduh-ringkasan" class="tombol" href="#" download="ringkasan.json">Unduh ringkasan sekolah ini</a></p>
     </section>
-    <section class="langkah warna-hijau">
-      <h2>Lewat jaringan lokal</h2>
+    <section class="langkah" aria-labelledby="judul-jaringan">
+      <h2 id="judul-jaringan">Lewat jaringan lokal</h2>
       <ol>
         <li>Nyalakan pustaka di pusat gugus: <code>pustaka layani</code></li>
-        <li>Di sekolah yang terhubung ke jaringan yang sama: <code>pustaka tarik http://ALAMAT-PUSAT:8080</code></li>
+        <li>Di sekolah pada jaringan yang sama: <code>pustaka tarik http://ALAMAT-PUSAT:8080</code></li>
       </ol>
-      <p>Setiap paket diperiksa hash SHA-256 dan tanda tangannya sebelum masuk.</p>
+      <p class="catatan">Setiap paket diperiksa hash SHA-256 dan tanda tangannya sebelum masuk.</p>
     </section>
   </div>
   <h2>Riwayat</h2>
@@ -33,12 +35,24 @@ import Dasar from "../../layouts/Dasar.astro";
 </script>
 
 <style is:global>
-  .dua-kolom { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); margin-bottom: 1.5rem; }
-  .langkah { border-radius: 16px; padding: 1rem 1.25rem; box-shadow: var(--bayang); color: #13263a; }
-  .langkah h2 { margin-top: 0.25rem; }
-  .warna-biru { background: linear-gradient(135deg, #e7f5ff, #d0ebff); border-top: 6px solid var(--aksen); }
-  .warna-hijau { background: linear-gradient(135deg, #ebfbee, #d3f9d8); border-top: 6px solid var(--hijau); }
-  .langkah code { background: rgba(255, 255, 255, 0.8); padding: 0.05rem 0.35rem; border-radius: 6px; font-size: 0.88rem; word-break: break-all; }
-  .tombol { display: inline-block; background: var(--aksen-tua); color: #fff !important; text-decoration: none; font-weight: 700; padding: 0.55rem 1.1rem; border-radius: 10px; }
+  .pembuka-sinkron { max-width: 44rem; margin-bottom: 2rem; }
+  .pengantar { margin: 0; color: var(--tinta-lembut); font-size: 1.0625rem; }
+  .dua-kolom { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); margin-bottom: 2.5rem; }
+  .langkah { background: var(--kertas); border: 1px solid var(--batas); border-radius: 6px; padding: 1.25rem 1.5rem; }
+  .langkah h2 { margin: 0 0 0.75rem; font-size: 1.125rem; }
+  .langkah ol { margin: 0 0 1rem; padding-left: 1.25rem; }
+  .langkah li { margin-bottom: 0.5rem; }
+  .langkah li::marker { font-weight: 700; color: var(--tinta-lembut); }
+  .langkah code {
+    display: block; margin-top: 0.375rem; padding: 0.375rem 0.625rem; background: var(--latar);
+    border: 1px solid var(--batas); border-radius: 4px; overflow-wrap: anywhere;
+  }
+  .langkah p { margin: 0; }
+  .catatan { font-size: 0.875rem; color: var(--tinta-lembut); }
+  .tombol {
+    display: inline-block; font-weight: 700; color: #ffffff; background: #1d4e89; text-decoration: none;
+    padding: 0.625rem 1.125rem; border-radius: 6px;
+  }
+  .tombol:hover { color: #ffffff; background: #143a68; }
   .tombol[hidden] { display: none; }
 </style>

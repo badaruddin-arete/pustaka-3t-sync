@@ -14,7 +14,7 @@ const aktif = (p: string) => (jalur === `${base}${p}` ? "page" : undefined);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={deskripsi} />
-    <meta name="theme-color" content="#1971C2" />
+    <meta name="theme-color" content="#FFFFFF" />
     <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
     <title>{judul}</title>
   </head>
@@ -23,8 +23,11 @@ const aktif = (p: string) => (jalur === `${base}${p}` ? "page" : undefined);
     <header class="kepala">
       <div class="bungkus kepala-isi">
         <a class="merek" href={base}>
-          <img src={`${base}favicon.svg`} alt="" width="36" height="36" />
-          <span>Pustaka 3T<small id="nama-sekolah">Modul belajar luring</small></span>
+          <img src={`${base}favicon.svg`} alt="" width="32" height="32" />
+          <span class="merek-teks">
+            <span class="merek-nama">Pustaka 3T</span>
+            <span class="merek-sekolah" id="nama-sekolah">Modul belajar luring</span>
+          </span>
         </a>
         <nav aria-label="Navigasi utama">
           <a href={base} aria-current={aktif("")}>Beranda</a>
@@ -32,88 +35,126 @@ const aktif = (p: string) => (jalur === `${base}${p}` ? "page" : undefined);
         </nav>
       </div>
     </header>
-    <p id="pita-demo" class="pita-demo" hidden>
-      Mode demo: data contoh fiktif, dibaca langsung di peramban. Di sekolah, halaman ini dilayani oleh program pustaka tanpa internet.
-    </p>
+    <div id="pita-demo" class="pita-demo" hidden>
+      <p class="bungkus">
+        <strong>Mode demo.</strong> Data contoh fiktif dibaca langsung di peramban. Di sekolah, halaman ini dilayani program pustaka tanpa internet.
+      </p>
+    </div>
     <main id="isi" class="bungkus">
       <slot />
     </main>
-    <footer class="kaki bungkus">
-      <p>pustaka-3t-sync · Apache-2.0 · Modul contoh bersifat fiktif untuk peragaan.</p>
+    <footer class="kaki">
+      <p class="bungkus">pustaka-3t-sync, lisensi Apache-2.0. Modul contoh bersifat fiktif untuk peragaan.</p>
     </footer>
   </body>
 </html>
 
 <style is:global>
+  @font-face {
+    font-family: "Plus Jakarta Sans";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 200 800;
+    src: url("../../node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+      U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
   :root {
-    --aksen: #4dabf7;
-    --aksen-tua: #1971c2;
-    --aksen-gelap: #0b3a66;
-    --kuning: #fab005;
-    --hijau: #40c057;
-    --merah: #e03131;
-    --latar: #f4f9ff;
-    --permukaan: #ffffff;
-    --teks: #13263a;
-    --teks-lembut: #4a5f75;
-    --garis: #d0e3f5;
-    --bayang: 0 6px 18px rgba(25, 113, 194, 0.12);
+    --kertas: #ffffff;
+    --latar: #f5f6f8;
+    --latar-sorot: #eef2f7;
+    --tinta: #18212b;
+    --tinta-lembut: #55606c;
+    --batas: #d9dee4;
+    --biru: #1d4e89;
+    --biru-tua: #143a68;
+    --merah: #b42318;
+    --sorot: #ffe9a8;
+    --huruf: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+    --huruf-kode: ui-monospace, "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace;
     color-scheme: light dark;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --latar: #0d1b2a;
-      --permukaan: #13263a;
-      --teks: #e7f1fb;
-      --teks-lembut: #a9bfd4;
-      --garis: #24425f;
-      --bayang: 0 6px 18px rgba(0, 0, 0, 0.35);
+      --kertas: #171d24;
+      --latar: #11161c;
+      --latar-sorot: #1d252e;
+      --tinta: #e6eaee;
+      --tinta-lembut: #a3adb8;
+      --batas: #2b343e;
+      --biru: #8db4e6;
+      --biru-tua: #b4cef0;
+      --merah: #f0877c;
+      --sorot: #5c4a12;
     }
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   body {
     margin: 0;
-    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
-    color: var(--teks);
+    font: 400 1rem/1.6 var(--huruf);
+    color: var(--tinta);
     background: var(--latar);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
   }
-  a { color: var(--aksen-tua); }
-  @media (prefers-color-scheme: dark) { a { color: var(--aksen); } }
-  .bungkus { max-width: 72rem; margin: 0 auto; padding: 0 1rem; }
+  main.bungkus { flex: 1 0 auto; width: 100%; }
+  a { color: var(--biru); text-underline-offset: 0.18em; }
+  a:hover { color: var(--biru-tua); }
+  h1, h2, h3 { line-height: 1.2; letter-spacing: -0.01em; font-weight: 700; }
+  h1 { font-size: clamp(1.75rem, 1.2rem + 2vw, 2.375rem); margin: 0 0 0.5rem; }
+  h2 { font-size: 1.25rem; margin: 2rem 0 0.75rem; }
+  h3 { font-size: 1.0625rem; }
+  code { font-family: var(--huruf-kode); font-size: 0.875em; }
+  .bungkus { max-width: 68rem; margin: 0 auto; padding: 0 1.25rem; }
   .lewati { position: absolute; left: -999px; }
-  .lewati:focus { left: 1rem; top: 1rem; background: #fff; padding: 0.5rem; z-index: 9; }
+  .lewati:focus { left: 1rem; top: 1rem; background: var(--kertas); color: var(--tinta); padding: 0.5rem 0.75rem; z-index: 9; }
+  :focus-visible { outline: 3px solid var(--biru); outline-offset: 2px; }
+
   .kepala {
-    background: linear-gradient(120deg, var(--aksen) 0%, var(--aksen-tua) 55%, #7950f2 100%);
-    color: #fff;
-    box-shadow: var(--bayang);
+    background: var(--kertas);
+    border-bottom: 4px solid;
+    border-image: linear-gradient(90deg, #b42318 0 33.34%, #1d4e89 33.34% 66.67%, #4f5b66 66.67% 100%) 1;
   }
-  .kepala-isi { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 0.75rem; flex-wrap: wrap; }
-  .merek { display: flex; align-items: center; gap: 0.6rem; color: #fff; text-decoration: none; font-weight: 800; font-size: 1.25rem; }
-  .merek small { display: block; font-weight: 500; font-size: 0.8rem; opacity: 0.9; }
-  .kepala nav { display: flex; gap: 0.35rem; }
-  .kepala nav a { color: #fff; text-decoration: none; padding: 0.4rem 0.8rem; border-radius: 999px; font-weight: 600; }
-  .kepala nav a:hover, .kepala nav a[aria-current="page"] { background: rgba(255, 255, 255, 0.22); }
-  .pita-demo { margin: 0; padding: 0.5rem 1rem; text-align: center; background: #fff3bf; color: #5c3d00; font-weight: 600; }
-  main { padding-block: 1.5rem 3rem; min-height: 60vh; }
-  h1, h2, h3 { line-height: 1.25; }
-  .kaki { color: var(--teks-lembut); font-size: 0.9rem; border-top: 1px solid var(--garis); padding-block: 1rem; }
-  .pesan { padding: 0.75rem 1rem; border-radius: 10px; background: #e7f5ff; color: var(--aksen-gelap); border-left: 5px solid var(--aksen); }
-  .pesan.galat { background: #fff4e6; color: #6b3100; border-left-color: #fd7e14; }
+  .kepala-isi { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; flex-wrap: wrap; }
+  .merek { display: flex; align-items: center; gap: 0.75rem; color: var(--tinta); text-decoration: none; }
+  .merek:hover { color: var(--tinta); }
+  .merek img { display: block; border-radius: 7px; }
+  .merek-teks { display: flex; flex-direction: column; line-height: 1.2; }
+  .merek-nama { font-weight: 800; font-size: 1.125rem; letter-spacing: -0.015em; }
+  .merek-sekolah { font-size: 0.8125rem; color: var(--tinta-lembut); }
+  .kepala nav { display: flex; gap: 1.5rem; }
+  .kepala nav a { color: var(--tinta-lembut); text-decoration: none; font-weight: 600; font-size: 0.9375rem; padding-block: 0.5rem; border-bottom: 2px solid transparent; }
+  .kepala nav a:hover { color: var(--tinta); }
+  .kepala nav a[aria-current="page"] { color: var(--tinta); border-bottom-color: var(--tinta); }
+
+  .pita-demo { background: var(--kertas); border-bottom: 1px solid var(--batas); }
+  .pita-demo p { margin-block: 0; padding-block: 0.625rem; font-size: 0.875rem; color: var(--tinta-lembut); }
+  .pita-demo strong { color: var(--tinta); }
+  main.bungkus { padding-block: 2.5rem 4rem; }
+  .kaki { border-top: 1px solid var(--batas); background: var(--kertas); }
+  .kaki p { margin-block: 0; padding-block: 1.25rem; color: var(--tinta-lembut); font-size: 0.875rem; }
+
+  .pesan {
+    margin: 0.75rem 0; padding: 0.75rem 1rem; background: var(--kertas); color: var(--tinta);
+    border: 1px solid var(--batas); border-left: 4px solid var(--biru); border-radius: 4px;
+  }
+  .pesan.galat { border-left-color: var(--merah); }
   .chip {
-    font: inherit; font-size: 0.9rem; border: 2px solid var(--garis); background: var(--permukaan); color: var(--teks);
-    border-radius: 999px; padding: 0.3rem 0.85rem; cursor: pointer; margin: 0.2rem;
+    font: inherit; font-size: 0.875rem; font-weight: 500; line-height: 1.4; color: var(--tinta);
+    background: var(--kertas); border: 1px solid var(--batas); border-radius: 4px;
+    padding: 0.3125rem 0.75rem; cursor: pointer;
   }
-  .chip[aria-pressed="true"] { background: var(--aksen-tua); border-color: var(--aksen-tua); color: #fff; }
-  .chip:focus-visible, a:focus-visible, input:focus-visible, button:focus-visible { outline: 3px solid var(--kuning); outline-offset: 2px; }
-  .lencana {
-    display: inline-block; font-size: 0.78rem; font-weight: 600; padding: 0.15rem 0.55rem; border-radius: 999px;
-    background: rgba(255, 255, 255, 0.75); color: var(--aksen-gelap); margin: 0.15rem 0.25rem 0 0; border: 1px solid var(--garis);
-  }
-  .lencana.peringatan { background: #fff3bf; color: #5c3d00; border-color: var(--kuning); }
-  table { width: 100%; border-collapse: collapse; background: var(--permukaan); border-radius: 12px; overflow: hidden; box-shadow: var(--bayang); }
-  th, td { text-align: left; padding: 0.55rem 0.75rem; border-bottom: 1px solid var(--garis); vertical-align: top; }
-  th { background: #e7f5ff; color: var(--aksen-gelap); }
-  @media (prefers-color-scheme: dark) { th { background: #1b3654; color: #e7f1fb; } }
+  .chip:hover { border-color: var(--tinta-lembut); }
+  .chip[aria-pressed="true"] { background: var(--tinta); border-color: var(--tinta); color: var(--kertas); }
+  .lencana { display: inline; }
+  .lencana.peringatan { color: var(--merah); font-weight: 700; }
+
+  table { width: 100%; border-collapse: collapse; background: var(--kertas); border: 1px solid var(--batas); font-size: 0.9375rem; }
+  th, td { text-align: left; padding: 0.625rem 0.875rem; border-bottom: 1px solid var(--batas); vertical-align: top; }
+  th { font-weight: 700; border-bottom: 2px solid var(--tinta); }
+  tbody tr:last-child td { border-bottom: 0; }
+
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 </style>

@@ -1,8 +1,8 @@
 ---
 import Dasar from "../../layouts/Dasar.astro";
 ---
-<Dasar judul="Baca modul · Pustaka 3T">
-  <p><a href={import.meta.env.BASE_URL}>← Kembali ke daftar modul</a></p>
+<Dasar judul="Baca modul, Pustaka 3T">
+  <p class="kembali"><a href={import.meta.env.BASE_URL}>Kembali ke daftar modul</a></p>
   <article id="modul" aria-live="polite"><p>Memuat modul…</p></article>
 </Dasar>
 
@@ -12,15 +12,15 @@ import Dasar from "../../layouts/Dasar.astro";
 </script>
 
 <style is:global>
-  .kepala-modul {
-    background: linear-gradient(135deg, var(--latar) 0%, #ffffff 100%); color: var(--teks-mapel);
-    border-left: 8px solid var(--garis); border-radius: 16px; padding: 1.1rem 1.4rem; box-shadow: var(--bayang); margin-bottom: 1rem;
-  }
-  .kepala-modul .mapel { font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.8rem; }
-  .kepala-modul h1 { margin: 0.2rem 0 0.4rem; }
-  .kepala-modul p { margin: 0.2rem 0; }
-  .bingkai-modul { width: 100%; height: 75vh; min-height: 28rem; border: 0; border-radius: 16px; background: #fff; box-shadow: var(--bayang); }
-  details.berkas { margin-top: 1rem; background: var(--permukaan); border-radius: 12px; padding: 0.6rem 1rem; box-shadow: var(--bayang); }
-  details.berkas summary { cursor: pointer; font-weight: 700; }
-  .daftar-berkas { margin: 0.5rem 0 0; padding-left: 1.2rem; }
+  .kembali { margin: 0 0 1.5rem; font-size: 0.9375rem; font-weight: 600; }
+  .kepala-modul { border-left: 4px solid var(--garis); padding: 0.125rem 0 0.125rem 1.25rem; margin-bottom: 1.5rem; max-width: 48rem; }
+  .kepala-modul .mapel { margin: 0 0 0.25rem; font-size: 0.875rem; font-weight: 700; color: var(--tinta-lembut); }
+  .kepala-modul h1 { margin: 0 0 0.5rem; }
+  .kepala-modul p { margin: 0 0 0.5rem; }
+  .kepala-modul .meta { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; font-size: 0.875rem; color: var(--tinta-lembut); margin: 0.75rem 0 0; }
+  #modul > .pesan .chip { margin: 0.25rem 0.375rem 0 0; }
+  .bingkai-modul { display: block; width: 100%; height: 75vh; min-height: 28rem; border: 1px solid var(--batas); border-radius: 6px; background: #ffffff; }
+  details.berkas { margin-top: 1rem; border-top: 1px solid var(--batas); padding-top: 0.75rem; }
+  details.berkas summary { cursor: pointer; font-weight: 600; }
+  .daftar-berkas { margin: 0.5rem 0 0; padding-left: 1.25rem; font-size: 0.9375rem; }
 </style>
