@@ -18,7 +18,7 @@ import {
 } from "./rilis.mjs";
 import { dijalankanLangsung, jalankanLangkah, tampilkan, uraiArgumen } from "./umum.mjs";
 import { TOPIK, langkahAwal, periksaPrasyarat, rencana } from "./unggah.mjs";
-import { PESAN_COMMIT, asetYatim, langkahPerbarui, periksaSiapPerbarui } from "./perbarui.mjs";
+import { PESAN_COMMIT, asetYatim, halamanKembar, langkahPerbarui, periksaHalaman, periksaSiapPerbarui } from "./perbarui.mjs";
 import { BERKAS_HURUF_WEB, NAMA_BERKAS, belumDikenali, kenaliLisensi, pagarKode, susunBerkas } from "./lisensi.mjs";
 
 const akar = fileURLToPath(new URL("..", import.meta.url));
@@ -241,6 +241,21 @@ test("langkah perbarui hanya menambah, mencatat, dan mendorong ke main", () => {
     ["git", "push", "origin", "main"],
   ]);
   assert.ok(langkahPerbarui().every((l) => !l.bolehGagal));
+});
+
+test("halamanKembar menemukan halaman yang tertimpa ke folder lain", () => {
+  const berkas = new Map([
+    ["index.astro", "halaman sinkron"],
+    ["sinkron/index.astro", "halaman sinkron"],
+    ["baca/index.astro", "halaman baca"],
+    ["aset/a.css", "halaman sinkron"],
+  ]);
+  assert.deepEqual(halamanKembar(berkas, /\.astro$/), [["index.astro", "sinkron/index.astro"]]);
+  assert.deepEqual(halamanKembar(new Map([["a.html", "1"], ["b.html", "2"]]), /\.html$/), []);
+});
+
+test("halaman di repositori ini tidak ada yang kembar", () => {
+  assert.deepEqual(periksaHalaman(akar), []);
 });
 
 test("periksaSiapPerbarui menahan keadaan yang belum siap", () => {

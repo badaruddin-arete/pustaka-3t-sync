@@ -14,6 +14,11 @@ updates:
     groups:
       web:
         patterns: ["*"]
+    ignore:
+      # @astrojs/check hanya mendukung TypeScript 5 dan 6; versi mayor baru
+      # ditahan sampai pemeriksa Astro mendukungnya.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule:

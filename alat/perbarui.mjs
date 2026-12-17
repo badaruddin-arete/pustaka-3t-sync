@@ -8,7 +8,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { NAMA_PENUH, PEMILIK, REPO, ALAMAT_PAGES, cobaJalankan, dijalankanLangsung, jalankanLangkah, uraiArgumen } from "./umum.mjs";
 
-export const PESAN_COMMIT = "Tambah daftar lisensi pihak ketiga dan pemindaian celah keamanan";
+export const PESAN_COMMIT = "Pulihkan halaman beranda dan tahan pembaruan mayor TypeScript";
 export const FOLDER_UI = join("internal", "server", "ui");
 
 /**
@@ -48,6 +48,32 @@ export function bacaFolderUi(akarUi) {
   };
   telusuri(akarUi, "");
   return hasil;
+}
+
+/**
+ * Mencari halaman dengan isi persis sama, tanda sebuah berkas tertimpa ke folder yang salah
+ * saat zip diekstrak (misalnya sinkron/index.astro menimpa index.astro).
+ * @param {Map<string, string>} berkas peta jalur relatif ke isi
+ * @param {RegExp} pola jalur yang termasuk halaman
+ * @returns {string[][]} kelompok jalur yang isinya kembar
+ */
+export function halamanKembar(berkas, pola) {
+  const menurutIsi = new Map();
+  for (const [jalur, isi] of berkas) {
+    if (!pola.test(jalur)) continue;
+    menurutIsi.set(isi, [...(menurutIsi.get(isi) ?? []), jalur]);
+  }
+  return [...menurutIsi.values()].filter((k) => k.length > 1).map((k) => k.sort());
+}
+
+/** Halaman kembar di sumber web dan di antarmuka tertanam. */
+export function periksaHalaman(akar) {
+  const kelompok = [];
+  const sumber = join(akar, "web", "src", "pages");
+  if (existsSync(sumber)) kelompok.push(...halamanKembar(bacaFolderUi(sumber), /\.astro$/).map((k) => k.map((j) => `web/src/pages/${j}`)));
+  const ui = join(akar, FOLDER_UI);
+  if (existsSync(ui)) kelompok.push(...halamanKembar(bacaFolderUi(ui), /\.html$/).map((k) => k.map((j) => `internal/server/ui/${j}`)));
+  return kelompok;
 }
 
 /** Langkah git untuk mengunggah pembaruan. */
@@ -90,6 +116,16 @@ function utama() {
   }
   const akar = fileURLToPath(new URL("..", import.meta.url));
   process.chdir(akar);
+  const kembar = periksaHalaman(akar);
+  if (kembar.length > 0) {
+    console.error(
+      "Belum bisa mengunggah: halaman berikut isinya sama persis, tanda ada berkas yang tertimpa saat zip diekstrak.\n" +
+        kembar.map((k) => `  - ${k.join(" = ")}`).join("\n") +
+        "\nEkstrak ulang zip pembaruan dengan perintah tar di folder ini, lalu jalankan lagi.",
+    );
+    process.exitCode = 1;
+    return;
+  }
   const akarUi = join(akar, FOLDER_UI);
   const yatim = existsSync(akarUi) ? asetYatim(bacaFolderUi(akarUi)) : [];
   if (!opsi.ujiKering) {
