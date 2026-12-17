@@ -8,7 +8,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { NAMA_PENUH, PEMILIK, REPO, ALAMAT_PAGES, cobaJalankan, dijalankanLangsung, jalankanLangkah, uraiArgumen } from "./umum.mjs";
 
-export const PESAN_COMMIT = "Rombak tampilan antarmuka dan perbaiki uji pencatatan DOI";
+export const PESAN_COMMIT = "Tambah daftar lisensi pihak ketiga dan pemindaian celah keamanan";
 export const FOLDER_UI = join("internal", "server", "ui");
 
 /**

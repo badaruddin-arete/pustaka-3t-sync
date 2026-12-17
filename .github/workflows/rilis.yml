@@ -15,7 +15,9 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
         with:
-          go-version-file: go.mod
+          # Versi stabil terbaru agar biner rilis memuat perbaikan keamanan pustaka standar.
+          go-version: stable
+          check-latest: true
           cache-dependency-path: go.sum
       - name: Uji sebelum rilis
         run: go test -count=1 ./...
@@ -35,7 +37,7 @@ jobs:
             GOOS="$os" GOARCH="$arch" go build -trimpath \
               -ldflags "-s -w -X github.com/badaruddin-arete/pustaka-3t-sync/internal/cli.Versi=${TAG}" \
               -o "dist/$nama/pustaka${ext}" ./cmd/pustaka
-            cp LICENSE NOTICE README.md "dist/$nama/"
+            cp LICENSE NOTICE LISENSI-PIHAK-KETIGA.md README.md "dist/$nama/"
             cp -r contoh "dist/$nama/contoh"
             if [ "$os" = windows ]; then
               (cd dist && zip -qr "$nama.zip" "$nama")

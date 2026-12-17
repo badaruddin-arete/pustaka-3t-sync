@@ -4,7 +4,11 @@ Hak cipta 2026 M. Badaruddin
 Perangkat lunak ini dilisensikan di bawah Apache License, Version 2.0.
 Lihat berkas LICENSE untuk teks lisensi lengkap.
 
-Biner rilis menyertakan pustaka pihak ketiga berikut beserta lisensinya:
-- modernc.org/sqlite (BSD-3-Clause), turunan SQLite (domain publik)
+Biner rilis dan antarmuka web menyertakan komponen pihak ketiga berikut:
+- modernc.org/sqlite dan pustaka modernc.org pendukungnya (BSD-3-Clause), turunan SQLite (domain publik)
 - github.com/klauspost/compress (BSD-3-Clause, Apache-2.0, MIT untuk sebagian berkas)
-- Dependensi tidak langsung tercantum di go.mod
+- github.com/google/uuid, golang.org/x/sys, github.com/remyoudompheng/bigfft (BSD-3-Clause)
+- github.com/dustin/go-humanize (MIT)
+- Huruf Plus Jakarta Sans, hak cipta 2020 The Plus Jakarta Sans Project Authors (SIL Open Font License 1.1)
+
+Daftar lengkap beserta teks lisensinya ada di LISENSI-PIHAK-KETIGA.md.

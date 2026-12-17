@@ -215,3 +215,5 @@ Gunakan tombol **Cite this repository** di GitHub atau metadata di [`CITATION.cf
 ## Lisensi
 
 Apache License 2.0. Lihat [`LICENSE`](LICENSE) dan [`NOTICE`](NOTICE). Hak cipta 2026 M. Badaruddin.
+
+Komponen pihak ketiga yang ikut terdistribusi (pustaka Go dan huruf Plus Jakarta Sans berlisensi SIL OFL 1.1) tercantum beserta teks lisensinya di [`LISENSI-PIHAK-KETIGA.md`](LISENSI-PIHAK-KETIGA.md). Berkas itu disusun dengan `node alat/lisensi.mjs` dan diperiksa CI pada setiap perubahan.

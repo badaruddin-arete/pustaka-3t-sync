@@ -19,13 +19,14 @@ import {
 import { dijalankanLangsung, jalankanLangkah, tampilkan, uraiArgumen } from "./umum.mjs";
 import { TOPIK, langkahAwal, periksaPrasyarat, rencana } from "./unggah.mjs";
 import { PESAN_COMMIT, asetYatim, langkahPerbarui, periksaSiapPerbarui } from "./perbarui.mjs";
+import { BERKAS_HURUF_WEB, NAMA_BERKAS, belumDikenali, kenaliLisensi, pagarKode, susunBerkas } from "./lisensi.mjs";
 
 const akar = fileURLToPath(new URL("..", import.meta.url));
 const baca = (n) => readFileSync(join(akar, n), "utf8");
 
 test("uraiArgumen mengenali bendera dan menolak argumen asing", () => {
   assert.deepEqual(uraiArgumen(["--uji-kering", "--doi", "10.5281/zenodo.7"]), {
-    ujiKering: true, paksa: false, doi: "10.5281/zenodo.7", versi: "", bantuan: false,
+    ujiKering: true, paksa: false, periksa: false, doi: "10.5281/zenodo.7", versi: "", bantuan: false,
   });
   assert.equal(uraiArgumen(["-h"]).bantuan, true);
   assert.throws(() => uraiArgumen(["--doi"]), /membutuhkan nilai/);
@@ -307,4 +308,42 @@ test("perbarui.mjs membuang aset lama lalu mendorong satu commit", { skip: proce
   } finally {
     rmSync(kerja, { recursive: true, force: true });
   }
+});
+
+test("kenaliLisensi mengenali teks lisensi umum meski terpotong baris", () => {
+  assert.deepEqual(kenaliLisensi("Permission is hereby granted, free of charge, to any person obtaining a copy\nof this software (the \"Software\"), to deal\nin the Software without restriction"), ["MIT"]);
+  assert.deepEqual(kenaliLisensi("Redistribution and use in source and binary\nforms ... Neither the name of Google"), ["BSD-3-Clause"]);
+  assert.deepEqual(kenaliLisensi("Apache License\n Version 2.0, January 2004"), ["Apache-2.0"]);
+  // Teks OFL memuat "Permission is hereby granted" tetapi bukan MIT.
+  assert.deepEqual(kenaliLisensi("SIL OPEN FONT LICENSE Version 1.1\nPermission is hereby granted, free of charge, to any person obtaining a copy of the Font Software"), ["OFL-1.1"]);
+  assert.deepEqual(kenaliLisensi("Hak cipta khusus"), []);
+});
+
+test("pagarKode selalu lebih panjang dari backtick di dalam teks", () => {
+  assert.equal(pagarKode("tanpa kode"), "```");
+  assert.equal(pagarKode("berisi ``` blok"), "````");
+  assert.equal(pagarKode("berisi ````` blok"), "``````");
+});
+
+test("susunBerkas mengurutkan komponen dan menandai lisensi yang belum dikenali", () => {
+  const komponen = [
+    { nama: "zeta", versi: "v1", tempat: "biner", berkas: [{ nama: "LICENSE", isi: "to deal in the Software without restriction\r\n" }] },
+    { nama: "alfa", versi: "v2", tempat: "web", berkas: [{ nama: "COPYING", isi: "teks ```kode``` khusus" }] },
+  ];
+  const isi = susunBerkas(komponen);
+  assert.ok(isi.indexOf("## alfa v2") < isi.indexOf("## zeta v1"));
+  assert.match(isi, /\| alfa \| v2 \| Belum dikenali \| web \|/);
+  assert.match(isi, /\| zeta \| v1 \| MIT \| biner \|/);
+  assert.match(isi, /````text\nteks ```kode``` khusus\n````/);
+  assert.doesNotMatch(isi, /\r/);
+  assert.deepEqual(belumDikenali(komponen), ["alfa"]);
+});
+
+test("berkas lisensi pihak ketiga di repositori lengkap dan dikenali", () => {
+  const isi = baca(NAMA_BERKAS);
+  assert.doesNotMatch(isi, /Belum dikenali/);
+  for (const nama of ["modernc.org/sqlite", "github.com/klauspost/compress", "Plus Jakarta Sans"]) assert.match(isi, new RegExp(nama));
+  assert.match(baca(BERKAS_HURUF_WEB), /SIL Open Font License, Version 1\.1/);
+  assert.match(baca("NOTICE"), /LISENSI-PIHAK-KETIGA\.md/);
+  assert.match(baca(".github/workflows/rilis.yml"), /LISENSI-PIHAK-KETIGA\.md/);
 });

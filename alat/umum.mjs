@@ -9,13 +9,14 @@ export const REPO = "pustaka-3t-sync";
 export const NAMA_PENUH = `${PEMILIK}/${REPO}`;
 export const ALAMAT_PAGES = `https://${PEMILIK}.github.io/${REPO}/`;
 
-/** Mengurai argumen baris perintah menjadi { ujiKering, paksa, doi, versi, bantuan }. */
+/** Mengurai argumen baris perintah menjadi { ujiKering, paksa, periksa, doi, versi, bantuan }. */
 export function uraiArgumen(argv) {
-  const hasil = { ujiKering: false, paksa: false, doi: "", versi: "", bantuan: false };
+  const hasil = { ujiKering: false, paksa: false, periksa: false, doi: "", versi: "", bantuan: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--uji-kering") hasil.ujiKering = true;
     else if (a === "--paksa") hasil.paksa = true;
+    else if (a === "--periksa") hasil.periksa = true;
     else if (a === "--bantuan" || a === "-h" || a === "--help") hasil.bantuan = true;
     else if (a === "--doi" || a === "--versi") {
       const nilai = argv[i + 1];

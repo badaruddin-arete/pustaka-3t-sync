@@ -88,6 +88,19 @@ jobs:
       - name: Analisis statis ketat
         run: golangci-lint run ./...
 
+  celah:
+    name: Pemindaian celah keamanan (govulncheck)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version: stable
+          check-latest: true
+          cache-dependency-path: go.sum
+      - name: Periksa dependensi Go dan pustaka standar
+        run: go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 ./...
+
   fuzz:
     name: Fuzzing singkat
     runs-on: ubuntu-latest
@@ -152,6 +165,13 @@ jobs:
       - run: npm ci
       - name: Audit dependensi
         run: npm audit --audit-level=high
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache-dependency-path: go.sum
+      - name: Daftar lisensi pihak ketiga harus mutakhir
+        working-directory: .
+        run: node alat/lisensi.mjs --periksa
       - name: Pemeriksaan tipe ketat
         run: npm run check
       - name: Pengujian dan cakupan (minimal 85%)
