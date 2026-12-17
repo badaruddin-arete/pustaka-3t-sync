@@ -6,6 +6,7 @@
 [![Lisensi: Apache-2.0](https://img.shields.io/badge/lisensi-Apache--2.0-blue.svg)](LICENSE)
 [![Go 1.26+](https://img.shields.io/badge/Go-1.26%2B-00ADD8.svg?logo=go&logoColor=white)](go.mod)
 [![Notion: pelacak riset](https://img.shields.io/badge/Notion-pelacak%20riset-000000?logo=notion&logoColor=white)](https://salt-pisces-192.notion.site/43895901f67181ea98d8d434a00a59d6)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25318458.svg)](https://doi.org/10.5281/zenodo.25318458)
 
 Server modul belajar luring dan sinkronisasi lewat flashdisk atau jaringan lokal untuk sekolah di daerah 3T (terdepan, terluar, tertinggal).
 
@@ -30,7 +31,7 @@ Server modul belajar luring dan sinkronisasi lewat flashdisk atau jaringan lokal
 
 Status: versi 1.0.0, prototipe untuk evaluasi. Belum diuji di sekolah nyata.
 
-Demo antarmuka (data contoh, berjalan sepenuhnya di peramban): <https://badaruddin-arete.github.io/pustaka-3t-sync/>. Lencana DOI Zenodo ditambahkan setelah rilis v1.0.0 diarsipkan.
+Demo antarmuka (data contoh, berjalan sepenuhnya di peramban): <https://badaruddin-arete.github.io/pustaka-3t-sync/>. Arsip Zenodo: [doi:10.5281/zenodo.25318458](https://doi.org/10.5281/zenodo.25318458).
 
 ## Masalah
 
@@ -209,7 +210,7 @@ cd web && npm ci && npm run check && npm test
 
 ## Sitasi
 
-Gunakan tombol **Cite this repository** di GitHub atau metadata di [`CITATION.cff`](CITATION.cff). DOI Zenodo ditambahkan setelah rilis pertama diarsipkan.
+Gunakan tombol **Cite this repository** di GitHub atau metadata di [`CITATION.cff`](CITATION.cff). DOI Zenodo: [10.5281/zenodo.25318458](https://doi.org/10.5281/zenodo.25318458).
 
 ## Lisensi
 

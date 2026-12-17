@@ -7,10 +7,28 @@
   "license": "https://spdx.org/licenses/Apache-2.0",
   "codeRepository": "https://github.com/badaruddin-arete/pustaka-3t-sync",
   "url": "https://badaruddin-arete.github.io/pustaka-3t-sync/",
-  "programmingLanguage": ["Go", "TypeScript"],
-  "runtimePlatform": ["Go 1.26+", "Node.js 22+ (hanya untuk membangun antarmuka)", "Peramban modern"],
-  "operatingSystem": ["Windows", "Linux", "macOS"],
-  "keywords": ["offline-first", "pendidikan", "daerah 3T", "delay-tolerant networking", "SQLite FTS5", "Zstandard"],
+  "programmingLanguage": [
+    "Go",
+    "TypeScript"
+  ],
+  "runtimePlatform": [
+    "Go 1.26+",
+    "Node.js 22+ (hanya untuk membangun antarmuka)",
+    "Peramban modern"
+  ],
+  "operatingSystem": [
+    "Windows",
+    "Linux",
+    "macOS"
+  ],
+  "keywords": [
+    "offline-first",
+    "pendidikan",
+    "daerah 3T",
+    "delay-tolerant networking",
+    "SQLite FTS5",
+    "Zstandard"
+  ],
   "author": [
     {
       "@type": "Person",
@@ -27,5 +45,6 @@
     "https://doi.org/10.1109/GHTC.2014.6970359",
     "https://doi.org/10.14778/3554821.3554842",
     "https://doi.org/10.17487/RFC8878"
-  ]
+  ],
+  "identifier": "https://doi.org/10.5281/zenodo.25318458"
 }

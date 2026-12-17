@@ -16,6 +16,7 @@ repository-code: "https://github.com/badaruddin-arete/pustaka-3t-sync"
 url: "https://badaruddin-arete.github.io/pustaka-3t-sync/"
 license: Apache-2.0
 version: 1.0.0
+doi: 10.5281/zenodo.25318458
 keywords:
   - offline-first
   - pendidikan
