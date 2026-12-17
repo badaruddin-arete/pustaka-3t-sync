@@ -1,0 +1,9 @@
+{
+  "id": "ips-peta-kepulauan",
+  "versi": "1.0.0",
+  "judul": "Membaca Peta Kepulauan",
+  "mapel": "IPS",
+  "fase": "D",
+  "ringkasan": "Membaca simbol, skala, dan arah mata angin pada peta pulau rekaan untuk merencanakan perjalanan perahu antarkampung.",
+  "utama": "index.html"
+}

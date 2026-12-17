@@ -1,0 +1,116 @@
+cff-version: 1.2.0
+message: "Jika Anda memakai perangkat lunak ini, mohon sitasi dengan metadata berikut."
+title: "pustaka-3t-sync: Server Modul Belajar Luring dan Sinkronisasi Flashdisk/LAN untuk Sekolah 3T"
+abstract: >-
+  Satu program tanpa instalasi yang menyajikan modul belajar luring di
+  jaringan lokal sekolah, dengan pencarian teks penuh SQLite FTS5, paket
+  berkas terkompresi Zstandard beralamat isi, tanda tangan Ed25519 opsional,
+  dan sinkronisasi delta antarsekolah melalui flashdisk atau LAN tanpa
+  server pusat.
+type: software
+authors:
+  - family-names: Badaruddin
+    given-names: M.
+    alias: badaruddin-arete
+repository-code: "https://github.com/badaruddin-arete/pustaka-3t-sync"
+url: "https://badaruddin-arete.github.io/pustaka-3t-sync/"
+license: Apache-2.0
+version: 1.0.0
+keywords:
+  - offline-first
+  - pendidikan
+  - daerah 3T
+  - delay-tolerant networking
+  - sneakernet
+  - SQLite FTS5
+  - Zstandard
+  - Go
+references:
+  - type: article
+    authors:
+      - family-names: Purbo
+        given-names: Onno W.
+    title: "Internet-offline solution: detail description and benchmarking"
+    journal: "TELKOMNIKA (Telecommunication Computing Electronics and Control)"
+    volume: 18
+    issue: 4
+    start: 1809
+    end: 1818
+    year: 2020
+    doi: 10.12928/telkomnika.v18i4.13309
+  - type: article
+    authors:
+      - family-names: Hillier
+        given-names: Mathew
+    title: "Bridging the digital divide with off-line e-learning"
+    journal: "Distance Education"
+    volume: 39
+    issue: 1
+    start: 110
+    end: 121
+    year: 2018
+    doi: 10.1080/01587919.2017.1418627
+  - type: conference-paper
+    authors:
+      - family-names: Fall
+        given-names: Kevin
+    title: "A delay-tolerant network architecture for challenged internets"
+    collection-title: "Proceedings of the 2003 Conference on Applications, Technologies, Architectures, and Protocols for Computer Communications (SIGCOMM '03)"
+    start: 27
+    end: 34
+    year: 2003
+    doi: 10.1145/863955.863960
+  - type: conference-paper
+    authors:
+      - family-names: Galati
+        given-names: Adriano
+      - family-names: Bourchas
+        given-names: Theodoros
+      - family-names: Siby
+        given-names: Sandra
+      - family-names: Frey
+        given-names: Stefan
+      - family-names: Olivares
+        given-names: Marcos
+      - family-names: Mangold
+        given-names: Stefan
+    title: "Mobile-enabled delay tolerant networking in rural developing regions"
+    collection-title: "2014 IEEE Global Humanitarian Technology Conference (GHTC)"
+    start: 699
+    end: 705
+    year: 2014
+    doi: 10.1109/GHTC.2014.6970359
+  - type: article
+    authors:
+      - family-names: Gaffney
+        given-names: Kevin P.
+      - family-names: Prammer
+        given-names: Martin
+      - family-names: Brasfield
+        given-names: Larry
+      - family-names: Hipp
+        given-names: D. Richard
+      - family-names: Kennedy
+        given-names: Dan
+      - family-names: Patel
+        given-names: Jignesh M.
+    title: "SQLite: past, present, and future"
+    journal: "Proceedings of the VLDB Endowment"
+    volume: 15
+    issue: 12
+    start: 3535
+    end: 3547
+    year: 2022
+    doi: 10.14778/3554821.3554842
+  - type: standard
+    authors:
+      - family-names: Collet
+        given-names: Yann
+      - family-names: Kucherawy
+        given-names: Murray
+    title: "Zstandard Compression and the 'application/zstd' Media Type"
+    institution:
+      name: "RFC Editor"
+    number: "RFC 8878"
+    year: 2021
+    doi: 10.17487/RFC8878

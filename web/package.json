@@ -1,0 +1,34 @@
+{
+  "name": "pustaka-3t-sync-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Antarmuka peramban luring untuk pustaka-3t-sync.",
+  "license": "Apache-2.0",
+  "author": "M. Badaruddin",
+  "type": "module",
+  "engines": {
+    "node": ">=22.15"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "build:demo": "astro build --mode demo && node scripts/data-demo.mjs",
+    "check": "astro check",
+    "test": "vitest run --coverage"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@vitest/coverage-v8": "5.1.2",
+    "astro": "7.5.2",
+    "fast-check": "4.11.0",
+    "happy-dom": "21.0.4",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  },
+  "overrides": {
+    "svgo": {
+      "css-select": "7.0.0",
+      "css-what": "8.1.0"
+    }
+  }
+}

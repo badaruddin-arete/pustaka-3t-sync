@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 320" role="img" aria-labelledby="judul">
+  <title id="judul">Siklus air</title>
+  <rect width="560" height="320" fill="#E7F5FF"/>
+  <circle cx="490" cy="60" r="34" fill="#FAB005"/>
+  <ellipse cx="250" cy="70" rx="90" ry="34" fill="#fff" stroke="#74C0FC" stroke-width="3"/>
+  <path d="M0 250 Q140 230 280 250 T560 250 V320 H0Z" fill="#4DABF7"/>
+  <path d="M330 250 L420 150 L500 250Z" fill="#69DB7C"/>
+  <g stroke="#1971C2" stroke-width="4" fill="none" stroke-linecap="round">
+    <path d="M110 230 V120" marker-end="url(#panah)"/>
+    <path d="M200 110 L200 200" stroke-dasharray="6 10"/>
+    <path d="M430 230 Q330 270 220 255" marker-end="url(#panah)"/>
+  </g>
+  <defs><marker id="panah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#1971C2"/></marker></defs>
+  <g font-family="system-ui,sans-serif" font-size="16" fill="#0B3A66" font-weight="600">
+    <text x="20" y="170">Penguapan</text>
+    <text x="205" y="40">Pengembunan</text>
+    <text x="210" y="170">Presipitasi</text>
+    <text x="300" y="300">Aliran</text>
+  </g>
+</svg>

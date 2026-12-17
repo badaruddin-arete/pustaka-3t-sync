@@ -1,0 +1,119 @@
+---
+interface Props {
+  judul: string;
+  deskripsi?: string;
+}
+const { judul, deskripsi = "Pustaka modul belajar luring untuk sekolah di daerah 3T." } = Astro.props;
+const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const jalur = Astro.url.pathname;
+const aktif = (p: string) => (jalur === `${base}${p}` ? "page" : undefined);
+---
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={deskripsi} />
+    <meta name="theme-color" content="#1971C2" />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <title>{judul}</title>
+  </head>
+  <body>
+    <a class="lewati" href="#isi">Langsung ke isi</a>
+    <header class="kepala">
+      <div class="bungkus kepala-isi">
+        <a class="merek" href={base}>
+          <img src={`${base}favicon.svg`} alt="" width="36" height="36" />
+          <span>Pustaka 3T<small id="nama-sekolah">Modul belajar luring</small></span>
+        </a>
+        <nav aria-label="Navigasi utama">
+          <a href={base} aria-current={aktif("")}>Beranda</a>
+          <a href={`${base}sinkron/`} aria-current={aktif("sinkron/")}>Sinkronisasi</a>
+        </nav>
+      </div>
+    </header>
+    <p id="pita-demo" class="pita-demo" hidden>
+      Mode demo: data contoh fiktif, dibaca langsung di peramban. Di sekolah, halaman ini dilayani oleh program pustaka tanpa internet.
+    </p>
+    <main id="isi" class="bungkus">
+      <slot />
+    </main>
+    <footer class="kaki bungkus">
+      <p>pustaka-3t-sync · Apache-2.0 · Modul contoh bersifat fiktif untuk peragaan.</p>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --aksen: #4dabf7;
+    --aksen-tua: #1971c2;
+    --aksen-gelap: #0b3a66;
+    --kuning: #fab005;
+    --hijau: #40c057;
+    --merah: #e03131;
+    --latar: #f4f9ff;
+    --permukaan: #ffffff;
+    --teks: #13263a;
+    --teks-lembut: #4a5f75;
+    --garis: #d0e3f5;
+    --bayang: 0 6px 18px rgba(25, 113, 194, 0.12);
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --latar: #0d1b2a;
+      --permukaan: #13263a;
+      --teks: #e7f1fb;
+      --teks-lembut: #a9bfd4;
+      --garis: #24425f;
+      --bayang: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+    color: var(--teks);
+    background: var(--latar);
+  }
+  a { color: var(--aksen-tua); }
+  @media (prefers-color-scheme: dark) { a { color: var(--aksen); } }
+  .bungkus { max-width: 72rem; margin: 0 auto; padding: 0 1rem; }
+  .lewati { position: absolute; left: -999px; }
+  .lewati:focus { left: 1rem; top: 1rem; background: #fff; padding: 0.5rem; z-index: 9; }
+  .kepala {
+    background: linear-gradient(120deg, var(--aksen) 0%, var(--aksen-tua) 55%, #7950f2 100%);
+    color: #fff;
+    box-shadow: var(--bayang);
+  }
+  .kepala-isi { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 0.75rem; flex-wrap: wrap; }
+  .merek { display: flex; align-items: center; gap: 0.6rem; color: #fff; text-decoration: none; font-weight: 800; font-size: 1.25rem; }
+  .merek small { display: block; font-weight: 500; font-size: 0.8rem; opacity: 0.9; }
+  .kepala nav { display: flex; gap: 0.35rem; }
+  .kepala nav a { color: #fff; text-decoration: none; padding: 0.4rem 0.8rem; border-radius: 999px; font-weight: 600; }
+  .kepala nav a:hover, .kepala nav a[aria-current="page"] { background: rgba(255, 255, 255, 0.22); }
+  .pita-demo { margin: 0; padding: 0.5rem 1rem; text-align: center; background: #fff3bf; color: #5c3d00; font-weight: 600; }
+  main { padding-block: 1.5rem 3rem; min-height: 60vh; }
+  h1, h2, h3 { line-height: 1.25; }
+  .kaki { color: var(--teks-lembut); font-size: 0.9rem; border-top: 1px solid var(--garis); padding-block: 1rem; }
+  .pesan { padding: 0.75rem 1rem; border-radius: 10px; background: #e7f5ff; color: var(--aksen-gelap); border-left: 5px solid var(--aksen); }
+  .pesan.galat { background: #fff4e6; color: #6b3100; border-left-color: #fd7e14; }
+  .chip {
+    font: inherit; font-size: 0.9rem; border: 2px solid var(--garis); background: var(--permukaan); color: var(--teks);
+    border-radius: 999px; padding: 0.3rem 0.85rem; cursor: pointer; margin: 0.2rem;
+  }
+  .chip[aria-pressed="true"] { background: var(--aksen-tua); border-color: var(--aksen-tua); color: #fff; }
+  .chip:focus-visible, a:focus-visible, input:focus-visible, button:focus-visible { outline: 3px solid var(--kuning); outline-offset: 2px; }
+  .lencana {
+    display: inline-block; font-size: 0.78rem; font-weight: 600; padding: 0.15rem 0.55rem; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.75); color: var(--aksen-gelap); margin: 0.15rem 0.25rem 0 0; border: 1px solid var(--garis);
+  }
+  .lencana.peringatan { background: #fff3bf; color: #5c3d00; border-color: var(--kuning); }
+  table { width: 100%; border-collapse: collapse; background: var(--permukaan); border-radius: 12px; overflow: hidden; box-shadow: var(--bayang); }
+  th, td { text-align: left; padding: 0.55rem 0.75rem; border-bottom: 1px solid var(--garis); vertical-align: top; }
+  th { background: #e7f5ff; color: var(--aksen-gelap); }
+  @media (prefers-color-scheme: dark) { th { background: #1b3654; color: #e7f1fb; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+</style>

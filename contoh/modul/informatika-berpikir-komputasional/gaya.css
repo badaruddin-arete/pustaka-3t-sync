@@ -1,0 +1,16 @@
+:root{--aksen:#4DABF7;--aksen-tua:#1971C2;--latar:#F8FBFF;--teks:#1B2A3A}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--teks);background:var(--latar)}
+header{background:linear-gradient(135deg,var(--aksen),var(--aksen-tua));color:#fff;padding:1.5rem}
+header h1{margin:0;font-size:1.6rem}
+header p{margin:.3rem 0 0;opacity:.9}
+main{max-width:46rem;margin:0 auto;padding:1.25rem}
+.kotak{background:#fff;border-left:6px solid var(--aksen);border-radius:10px;padding:1rem 1.25rem;margin:1rem 0;box-shadow:0 2px 8px rgba(25,113,194,.08)}
+.tugas{border-left-color:#FAB005}
+.ingat{border-left-color:#40C057}
+figure{margin:1rem 0;text-align:center}
+figure img{max-width:100%;height:auto}
+figcaption{font-size:.9rem;color:#52667a}
+button{font:inherit;background:var(--aksen-tua);color:#fff;border:0;border-radius:8px;padding:.5rem 1rem;cursor:pointer}
+table{border-collapse:collapse;width:100%}
+td,th{border:1px solid #d0e3f5;padding:.4rem .6rem;text-align:left}

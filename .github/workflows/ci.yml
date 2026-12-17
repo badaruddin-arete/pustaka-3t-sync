@@ -1,0 +1,193 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  go:
+    name: Go ${{ matrix.go }} (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        go: [stable]
+        include:
+          - os: ubuntu-latest
+            go: "1.26.x"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version: ${{ matrix.go }}
+          cache-dependency-path: go.sum
+      - name: Format gofmt
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          berkas="$(gofmt -l .)"
+          if [ -n "$berkas" ]; then
+            echo "Berkas belum diformat:"; echo "$berkas"; exit 1
+          fi
+      - name: go vet
+        run: go vet ./...
+      - name: Pengujian unit, properti, dan skenario (dengan detektor balapan)
+        if: runner.os != 'Windows'
+        run: go test -race -count=1 ./...
+      - name: Pengujian unit, properti, dan skenario
+        if: runner.os == 'Windows'
+        run: go test -count=1 ./...
+
+  cakupan:
+    name: Cakupan Go (minimal 85%)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache-dependency-path: go.sum
+      - name: Ukur cakupan paket internal
+        run: go test -count=1 -covermode=atomic -coverprofile=cakupan.out ./internal/...
+      - name: Gerbang cakupan 85%
+        shell: bash
+        run: |
+          total="$(go tool cover -func=cakupan.out | awk '/^total:/ {gsub("%","",$3); print $3}')"
+          echo "Cakupan total: ${total}%"
+          awk -v t="$total" 'BEGIN { exit (t + 0 >= 85) ? 0 : 1 }' || { echo "Cakupan di bawah 85%"; exit 1; }
+      - uses: codecov/codecov-action@v7
+        with:
+          use_oidc: true
+          files: cakupan.out
+          flags: go
+          fail_ci_if_error: false
+
+  lint:
+    name: golangci-lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache-dependency-path: go.sum
+      - name: Pasang golangci-lint v2.14.0
+        run: go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.14.0
+      - name: Analisis statis ketat
+        run: golangci-lint run ./...
+
+  fuzz:
+    name: Fuzzing singkat
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache-dependency-path: go.sum
+      - name: Fuzz pembaca paket P3T1
+        run: go test -run '^$' -fuzz '^FuzzBuka$' -fuzztime 30s ./internal/paket
+      - name: Fuzz penyusun kueri FTS5
+        run: go test -run '^$' -fuzz '^FuzzSusunKueri$' -fuzztime 30s ./internal/inti
+      - name: Fuzz ekstraksi teks
+        run: go test -run '^$' -fuzz '^FuzzAmbilTeks$' -fuzztime 30s ./internal/pustaka
+
+  silang:
+    name: Kompilasi silang tanpa cgo
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        target:
+          - linux/amd64
+          - linux/arm64
+          - linux/386
+          - windows/amd64
+          - windows/arm64
+          - darwin/amd64
+          - darwin/arm64
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache-dependency-path: go.sum
+      - name: Kompilasi ${{ matrix.target }}
+        shell: bash
+        env:
+          CGO_ENABLED: "0"
+        run: |
+          GOOS="${{ matrix.target }}"; GOOS="${GOOS%/*}"
+          GOARCH="${{ matrix.target }}"; GOARCH="${GOARCH#*/}"
+          GOOS="$GOOS" GOARCH="$GOARCH" go build -trimpath -o /tmp/pustaka ./cmd/pustaka
+
+  web:
+    name: Antarmuka web (astro check, Vitest, paritas)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - name: Audit dependensi
+        run: npm audit --audit-level=high
+      - name: Pemeriksaan tipe ketat
+        run: npm run check
+      - name: Pengujian dan cakupan (minimal 85%)
+        run: npm test
+      - name: Kompilasi ke internal/server/ui
+        run: npm run build
+      - name: Antarmuka tertanam harus sama dengan hasil kompilasi
+        working-directory: .
+        run: |
+          git add -N internal/server/ui
+          git diff --exit-code --stat -- internal/server/ui || {
+            echo "internal/server/ui tidak sama dengan hasil 'npm run build'. Jalankan ulang lalu sertakan perubahannya."; exit 1; }
+      - uses: codecov/codecov-action@v7
+        with:
+          use_oidc: true
+          files: web/coverage/lcov.info
+          flags: web
+          fail_ci_if_error: false
+
+  alat:
+    name: Skrip unggah dan rilis (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Pengujian alat/unggah.mjs dan alat/rilis.mjs
+        run: node --test alat/alat.test.mjs
+      - name: Uji kering
+        shell: bash
+        run: |
+          set -e
+          node alat/unggah.mjs --uji-kering
+          node alat/rilis.mjs --uji-kering

@@ -1,0 +1,31 @@
+# Dependensi dan hasil kompilasi antarmuka
+web/node_modules/
+web/dist-demo/
+web/coverage/
+web/.astro/
+
+# Hasil kompilasi dan pengujian Go
+/dist/
+/pustaka
+/pustaka.exe
+*.test
+*.out
+cakupan.txt
+testdata/rapid/
+testdata/fuzz/
+
+# Data sekolah dan kunci: jangan pernah diunggah
+*.db
+*.db-shm
+*.db-wal
+*.p3t
+*.kunci
+ringkasan*.json
+!contoh/**
+
+# Sistem operasi dan editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

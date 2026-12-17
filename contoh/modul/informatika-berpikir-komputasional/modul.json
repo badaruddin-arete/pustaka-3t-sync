@@ -1,0 +1,9 @@
+{
+  "id": "informatika-berpikir-komputasional",
+  "versi": "1.0.0",
+  "judul": "Berpikir Komputasional Tanpa Komputer",
+  "mapel": "Informatika",
+  "fase": "D",
+  "ringkasan": "Dekomposisi, pengenalan pola, dan algoritma lewat permainan kartu dan resep membuat teh, tanpa perlu komputer.",
+  "utama": "index.html"
+}

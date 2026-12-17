@@ -1,0 +1,6 @@
+# Semua berkas teks memakai LF di semua sistem operasi agar gofmt dan
+# antarmuka tertanam (internal/server/ui) sama persis di Windows.
+* text=auto eol=lf
+*.png binary
+*.ico binary
+*.p3t binary

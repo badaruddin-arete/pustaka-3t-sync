@@ -1,0 +1,59 @@
+name: Rilis
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  rilis:
+    name: Biner rilis dan SHA256SUMS
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache-dependency-path: go.sum
+      - name: Uji sebelum rilis
+        run: go test -count=1 ./...
+      - name: Kompilasi enam target
+        shell: bash
+        env:
+          CGO_ENABLED: "0"
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          for t in linux/amd64 linux/arm64 windows/amd64 windows/arm64 darwin/amd64 darwin/arm64; do
+            os="${t%/*}"; arch="${t#*/}"
+            nama="pustaka-${TAG}-${os}-${arch}"
+            ext=""; [ "$os" = windows ] && ext=".exe"
+            mkdir -p "dist/$nama"
+            GOOS="$os" GOARCH="$arch" go build -trimpath \
+              -ldflags "-s -w -X github.com/badaruddin-arete/pustaka-3t-sync/internal/cli.Versi=${TAG}" \
+              -o "dist/$nama/pustaka${ext}" ./cmd/pustaka
+            cp LICENSE NOTICE README.md "dist/$nama/"
+            cp -r contoh "dist/$nama/contoh"
+            if [ "$os" = windows ]; then
+              (cd dist && zip -qr "$nama.zip" "$nama")
+            else
+              tar -C dist -czf "dist/$nama.tar.gz" "$nama"
+            fi
+            rm -rf "dist/$nama"
+          done
+          (cd dist && sha256sum * > SHA256SUMS)
+          cat dist/SHA256SUMS
+      - name: Unggah ke rilis GitHub
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/* --clobber
+          else
+            gh release create "$TAG" dist/* --title "pustaka-3t-sync $TAG" --generate-notes
+          fi

@@ -1,0 +1,9 @@
+{
+  "id": "matematika-pecahan",
+  "versi": "1.1.0",
+  "judul": "Pecahan dengan Kue Lapis",
+  "mapel": "Matematika",
+  "fase": "B",
+  "ringkasan": "Memahami pecahan senilai dan membandingkan pecahan memakai potongan kue lapis dan pita kertas.",
+  "utama": "index.html"
+}

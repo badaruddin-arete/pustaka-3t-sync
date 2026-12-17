@@ -1,0 +1,10 @@
+pustaka-3t-sync
+Hak cipta 2026 M. Badaruddin
+
+Perangkat lunak ini dilisensikan di bawah Apache License, Version 2.0.
+Lihat berkas LICENSE untuk teks lisensi lengkap.
+
+Biner rilis menyertakan pustaka pihak ketiga berikut beserta lisensinya:
+- modernc.org/sqlite (BSD-3-Clause), turunan SQLite (domain publik)
+- github.com/klauspost/compress (BSD-3-Clause, Apache-2.0, MIT untuk sebagian berkas)
+- Dependensi tidak langsung tercantum di go.mod
