@@ -23,7 +23,7 @@ export function versiDariCitation(teks) {
 export function pasangDoiCitation(teks, doi) {
   const tanpa = teks.replace(/^doi:.*\n/m, "");
   if (!/^version:.*$/m.test(tanpa)) throw new Error("baris version tidak ada di CITATION.cff");
-  return tanpa.replace(/^(version:.*)$/m, `$1\ndoi: ${doi}`);
+  return tanpa.replace(/^(version:.*)$/m, `$1\ndoi: "${doi}"`);
 }
 
 /** Mengisi identifier DOI di codemeta.json. */

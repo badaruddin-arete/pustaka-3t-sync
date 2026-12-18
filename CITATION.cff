@@ -1,22 +1,32 @@
 cff-version: 1.2.0
-message: "Jika Anda memakai perangkat lunak ini, mohon sitasi dengan metadata berikut."
+message: >-
+  Jika Anda memakai perangkat lunak ini, mohon sitasi dengan metadata berikut.
+  Kode dilisensikan di bawah Apache-2.0 (LICENSE dan NOTICE); dokumentasi,
+  materi ajar contoh, dan materi non-kode asli lainnya dilisensikan di bawah
+  CC BY 4.0 (LICENSE-CONTENT).
 title: "pustaka-3t-sync: Server Modul Belajar Luring dan Sinkronisasi Flashdisk/LAN untuk Sekolah 3T"
 abstract: >-
   Satu program tanpa instalasi yang menyajikan modul belajar luring di
   jaringan lokal sekolah, dengan pencarian teks penuh SQLite FTS5, paket
   berkas terkompresi Zstandard beralamat isi, tanda tangan Ed25519 opsional,
   dan sinkronisasi delta antarsekolah melalui flashdisk atau LAN tanpa
-  server pusat.
+  server pusat. Mulai versi 1.1.0, repositori memakai lisensi ganda: kode
+  sumber Go, antarmuka web, alat, dan konfigurasi di bawah Apache-2.0;
+  README, dokumentasi di docs/, serta modul contoh di contoh/modul/ di bawah
+  CC BY 4.0. Komponen pihak ketiga, termasuk huruf Plus Jakarta Sans
+  (SIL OFL 1.1), tetap mengikuti lisensi aslinya.
 type: software
 authors:
   - family-names: Badaruddin
     given-names: M.
     alias: badaruddin-arete
+    orcid: "https://orcid.org/0009-0003-4546-5522"
 repository-code: "https://github.com/badaruddin-arete/pustaka-3t-sync"
 url: "https://badaruddin-arete.github.io/pustaka-3t-sync/"
 license: Apache-2.0
-version: 1.0.0
-doi: 10.5281/zenodo.25318458
+version: "1.1.0"
+doi: "10.5281/zenodo.25318458"
+date-released: "2026-12-17"
 keywords:
   - offline-first
   - pendidikan

@@ -1,8 +1,13 @@
 pustaka-3t-sync
-Hak cipta 2026 M. Badaruddin
+Copyright 2026 M. Badaruddin
 
-Perangkat lunak ini dilisensikan di bawah Apache License, Version 2.0.
+Kode sumber dilisensikan di bawah Apache License, Version 2.0.
 Lihat berkas LICENSE untuk teks lisensi lengkap.
+
+Mulai versi 1.1.0, dokumentasi, materi ajar contoh di contoh/modul/, dan
+materi non-kode asli lainnya dilisensikan di bawah Creative Commons
+Attribution 4.0 International (CC BY 4.0). Cakupan rinci dan teks lisensinya
+ada di berkas LICENSE-CONTENT.
 
 Biner rilis dan antarmuka web menyertakan komponen pihak ketiga berikut:
 - modernc.org/sqlite dan pustaka modernc.org pendukungnya (BSD-3-Clause), turunan SQLite (domain publik)

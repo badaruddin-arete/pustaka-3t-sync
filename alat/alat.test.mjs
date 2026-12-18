@@ -94,12 +94,12 @@ test("periksaPrasyarat menjelaskan setiap kekurangan", () => {
 });
 
 test("versi dan DOI ditulis dengan benar ke metadata nyata repositori", () => {
-  assert.equal(versiDariCitation(baca("CITATION.cff")), "1.0.0");
+  assert.equal(versiDariCitation(baca("CITATION.cff")), "1.1.0");
   assert.throws(() => versiDariCitation("title: x\n"), /tidak ditemukan/);
 
   const doi = "10.5281/zenodo.123";
   const cff = pasangDoiCitation(baca("CITATION.cff"), doi);
-  assert.match(cff, /^version: 1\.0\.0\ndoi: 10\.5281\/zenodo\.123$/m);
+  assert.match(cff, /^version: "1\.1\.0"\ndoi: "10\.5281\/zenodo\.123"$/m);
   assert.equal(pasangDoiCitation(cff, "10.5281/zenodo.9").match(/^doi:/gm).length, 1, "doi diganti, tidak ganda");
   assert.equal(cff.match(/^doi:/gm).length, 1);
   assert.throws(() => pasangDoiCitation("title: x\n", doi), /version/);

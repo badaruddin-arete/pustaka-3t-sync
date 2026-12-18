@@ -34,7 +34,8 @@ export function susunBerkas(komponen) {
   const baris = [
     "# Lisensi pihak ketiga",
     "",
-    "pustaka-3t-sync dilisensikan di bawah Apache License 2.0 (lihat [`LICENSE`](LICENSE)).",
+    "Kode pustaka-3t-sync dilisensikan di bawah Apache License 2.0 (lihat [`LICENSE`](LICENSE)); dokumentasi",
+    "dan materi ajar contoh dilisensikan di bawah CC BY 4.0 (lihat [`LICENSE-CONTENT`](LICENSE-CONTENT)).",
     "Berkas ini mencantumkan komponen pihak ketiga yang ikut terdistribusi di dalam biner `pustaka`",
     "dan antarmuka web, beserta teks lisensinya sebagaimana disyaratkan lisensi masing-masing.",
     "",

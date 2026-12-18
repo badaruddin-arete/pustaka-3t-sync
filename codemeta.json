@@ -3,8 +3,12 @@
   "@type": "SoftwareSourceCode",
   "name": "pustaka-3t-sync",
   "description": "Server modul belajar luring dalam satu program Go, dengan pencarian SQLite FTS5, paket Zstandard beralamat isi, tanda tangan Ed25519 opsional, dan sinkronisasi delta antarsekolah melalui flashdisk atau LAN.",
-  "version": "1.0.0",
-  "license": "https://spdx.org/licenses/Apache-2.0",
+  "version": "1.1.0",
+  "dateModified": "2026-12-17",
+  "license": [
+    "https://spdx.org/licenses/Apache-2.0",
+    "https://spdx.org/licenses/CC-BY-4.0"
+  ],
   "codeRepository": "https://github.com/badaruddin-arete/pustaka-3t-sync",
   "url": "https://badaruddin-arete.github.io/pustaka-3t-sync/",
   "programmingLanguage": [
@@ -32,6 +36,8 @@
   "author": [
     {
       "@type": "Person",
+      "@id": "https://orcid.org/0009-0003-4546-5522",
+      "identifier": "https://orcid.org/0009-0003-4546-5522",
       "givenName": "M.",
       "familyName": "Badaruddin",
       "alternateName": "badaruddin-arete"

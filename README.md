@@ -3,7 +3,8 @@
 [![CI](https://github.com/badaruddin-arete/pustaka-3t-sync/actions/workflows/ci.yml/badge.svg)](https://github.com/badaruddin-arete/pustaka-3t-sync/actions/workflows/ci.yml)
 [![Pages](https://github.com/badaruddin-arete/pustaka-3t-sync/actions/workflows/pages.yml/badge.svg)](https://github.com/badaruddin-arete/pustaka-3t-sync/actions/workflows/pages.yml)
 [![codecov](https://codecov.io/gh/badaruddin-arete/pustaka-3t-sync/graph/badge.svg)](https://codecov.io/gh/badaruddin-arete/pustaka-3t-sync)
-[![Lisensi: Apache-2.0](https://img.shields.io/badge/lisensi-Apache--2.0-blue.svg)](LICENSE)
+[![Lisensi kode: Apache-2.0](https://img.shields.io/badge/kode-Apache--2.0-blue.svg)](LICENSE)
+[![Lisensi konten: CC BY 4.0](https://img.shields.io/badge/konten-CC%20BY%204.0-lightgrey.svg)](LICENSE-CONTENT)
 [![Go 1.26+](https://img.shields.io/badge/Go-1.26%2B-00ADD8.svg?logo=go&logoColor=white)](go.mod)
 [![Notion: pelacak riset](https://img.shields.io/badge/Notion-pelacak%20riset-000000?logo=notion&logoColor=white)](https://salt-pisces-192.notion.site/43895901f67181ea98d8d434a00a59d6)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25318458.svg)](https://doi.org/10.5281/zenodo.25318458)
@@ -29,7 +30,7 @@ Server modul belajar luring dan sinkronisasi lewat flashdisk atau jaringan lokal
 | `web/` | Antarmuka peramban Astro (TypeScript ketat) yang ditanam ke dalam program |
 | `contoh/modul/` | Lima modul contoh fiktif lintas mata pelajaran untuk demo dan pengujian |
 
-Status: versi 1.0.0, prototipe untuk evaluasi. Belum diuji di sekolah nyata.
+Status: versi 1.1.0, prototipe untuk evaluasi. Belum diuji di sekolah nyata.
 
 Demo antarmuka (data contoh, berjalan sepenuhnya di peramban): <https://badaruddin-arete.github.io/pustaka-3t-sync/>. Arsip Zenodo: [doi:10.5281/zenodo.25318458](https://doi.org/10.5281/zenodo.25318458).
 
@@ -200,11 +201,11 @@ golangci-lint run ./...
 cd web && npm ci && npm run check && npm test
 ```
 
-## Batasan Teknis v1.0 & Peta Jalan v1.1
+## Batasan Teknis & Peta Jalan
 
 1. **Tanpa enkripsi.** Paket dan lalu lintas LAN tidak dienkripsi; yang dijaga adalah keutuhan dan asal paket. Lihat [`SECURITY.md`](SECURITY.md).
 2. **Tanpa akun.** `layani` dapat dibaca siapa pun di jaringan sekolah.
-3. **Satu kunci tepercaya per impor.** Daftar beberapa kunci penerbit dan pencabutan kunci dijadwalkan untuk v1.1.
+3. **Satu kunci tepercaya per impor.** Daftar beberapa kunci penerbit dan pencabutan kunci dijadwalkan untuk versi berikutnya.
 4. **Konflik versi ditampilkan, bukan diselesaikan otomatis.** Bila dua penerbit mengeluarkan versi sama dengan isi berbeda, keduanya disimpan dan ditandai sampai versi yang lebih tinggi masuk.
 5. **Belum ada uji lapangan.** Waktu sinkronisasi, ukuran paket nyata, dan kenyamanan guru belum diukur.
 
@@ -214,6 +215,13 @@ Gunakan tombol **Cite this repository** di GitHub atau metadata di [`CITATION.cf
 
 ## Lisensi
 
-Apache License 2.0. Lihat [`LICENSE`](LICENSE) dan [`NOTICE`](NOTICE). Hak cipta 2026 M. Badaruddin.
+Hak cipta 2026 M. Badaruddin. Mulai versi 1.1.0, repositori ini memakai lisensi ganda:
 
-Komponen pihak ketiga yang ikut terdistribusi (pustaka Go dan huruf Plus Jakarta Sans berlisensi SIL OFL 1.1) tercantum beserta teks lisensinya di [`LISENSI-PIHAK-KETIGA.md`](LISENSI-PIHAK-KETIGA.md). Berkas itu disusun dengan `node alat/lisensi.mjs` dan diperiksa CI pada setiap perubahan.
+| Cakupan | Lisensi | Berkas rujukan |
+| --- | --- | --- |
+| Kode sumber Go (`cmd/`, `internal/`), antarmuka web (`web/`), alat (`alat/`), konfigurasi, dan `.github/` | Apache License 2.0 | [`LICENSE`](LICENSE), [`NOTICE`](NOTICE) |
+| `README.md`, dokumentasi di `docs/`, lima modul contoh di `contoh/modul/` (termasuk gambar SVG), dan materi non-kode asli lainnya | CC BY 4.0 | [`LICENSE-CONTENT`](LICENSE-CONTENT) |
+| Pustaka Go pihak ketiga di dalam biner `pustaka` | Lisensi asli masing-masing (BSD-3-Clause, MIT, Apache-2.0) | [`LISENSI-PIHAK-KETIGA.md`](LISENSI-PIHAK-KETIGA.md) |
+| Huruf Plus Jakarta Sans | SIL Open Font License 1.1 | [`LISENSI-PIHAK-KETIGA.md`](LISENSI-PIHAK-KETIGA.md) |
+
+Komponen pihak ketiga tidak dilisensikan ulang di bawah CC BY 4.0 maupun Apache License 2.0. Daftarnya disusun dengan `node alat/lisensi.mjs` dan diperiksa CI pada setiap perubahan. Arsip versi 1.0.0 di Zenodo dirilis seluruhnya di bawah Apache License 2.0.

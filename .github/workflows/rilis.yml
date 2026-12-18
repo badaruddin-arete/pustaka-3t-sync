@@ -37,7 +37,7 @@ jobs:
             GOOS="$os" GOARCH="$arch" go build -trimpath \
               -ldflags "-s -w -X github.com/badaruddin-arete/pustaka-3t-sync/internal/cli.Versi=${TAG}" \
               -o "dist/$nama/pustaka${ext}" ./cmd/pustaka
-            cp LICENSE NOTICE LISENSI-PIHAK-KETIGA.md README.md "dist/$nama/"
+            cp LICENSE LICENSE-CONTENT NOTICE LISENSI-PIHAK-KETIGA.md README.md "dist/$nama/"
             cp -r contoh "dist/$nama/contoh"
             if [ "$os" = windows ]; then
               (cd dist && zip -qr "$nama.zip" "$nama")
