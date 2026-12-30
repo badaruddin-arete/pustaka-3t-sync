@@ -1,5 +1,7 @@
 # pustaka-3t-sync
 
+Cerita desainnya: [Arsitektur Tanpa Sinyal (MS-SI-001)](https://www.behance.net/gallery/260626511/Arsitektur-Tanpa-Sinyal-Apa-yang-Tetap-Bekerja) · [Makalah kerja](https://doi.org/10.5281/zenodo.25765418)
+
 [![CI](https://github.com/badaruddin-arete/pustaka-3t-sync/actions/workflows/ci.yml/badge.svg)](https://github.com/badaruddin-arete/pustaka-3t-sync/actions/workflows/ci.yml)
 [![Pages](https://github.com/badaruddin-arete/pustaka-3t-sync/actions/workflows/pages.yml/badge.svg)](https://github.com/badaruddin-arete/pustaka-3t-sync/actions/workflows/pages.yml)
 [![codecov](https://codecov.io/gh/badaruddin-arete/pustaka-3t-sync/graph/badge.svg)](https://codecov.io/gh/badaruddin-arete/pustaka-3t-sync)
